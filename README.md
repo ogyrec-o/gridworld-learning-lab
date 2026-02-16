@@ -75,38 +75,38 @@ Minimal **CLI-only** Rust project: a 2D Gridworld + **tabular Q-learning** train
 
 ### 1) Train
 
-!!!bash
+```bash
 cargo run --release -- train \
---episodes 5000 \
+--episodes 50000 \
 --max-steps 96 \
 --seed 1 \
 --out runs/latest
-!!!
+```
 
 Outputs in `runs/latest/`:
-- `metrics.csv` — per-episode metrics
-- `qtable.bin` — learned Q-table (bincode)
-- `config.json` — full run configuration for reproducibility
+- `metrics.csv` - per-episode metrics
+- `qtable.bin` - learned Q-table (bincode)
+- `config.json` - full run configuration for reproducibility
 
 ### 2) Generate “before” GIF (random policy)
 
-!!!bash
+```bash
 mkdir -p assets
 
 cargo run --release -- demo \
 --random \
 --seed 2 \
 --gif assets/demo_before.gif
-!!!
+```
 
 ### 3) Generate “after” GIF (learned policy)
 
-!!!bash
+```bash
 cargo run --release -- demo \
 --policy runs/latest/qtable.bin \
 --seed 2 \
 --gif assets/demo_after.gif
-!!!
+```
 
 Notes:
 - `demo --policy` auto-loads `runs/latest/config.json` if present next to `qtable.bin`.
@@ -118,10 +118,10 @@ Notes:
 
 Training writes `runs/<name>/metrics.csv` with columns:
 
-- `episode` — episode index (1-based)
-- `success` — `1` if agent reached the goal zone, else `0`
-- `steps` — steps taken until terminal or `max_steps`
-- `epsilon` — exploration rate used in that episode
+- `episode` - episode index (1-based)
+- `success` - `1` if agent reached the goal zone, else `0`
+- `steps` - steps taken until terminal or `max_steps`
+- `epsilon` - exploration rate used in that episode
 
 The trainer logs progress every `--log-every` episodes:
 - rolling success rate over the last `--window` episodes
@@ -129,9 +129,9 @@ The trainer logs progress every `--log-every` episodes:
 - current epsilon
 
 Example log line:
-!!!text
+```text
 ep   500/5000  success_rate(last 200)= 84.50%  avg_steps_to_success=  31.2  eps=0.336
-!!!
+```
 
 ---
 
@@ -152,11 +152,11 @@ This repo is designed so you can reproduce results later:
 ## CLI reference
 
 Help:
-!!!bash
+```bash
 cargo run --release -- --help
 cargo run --release -- train --help
 cargo run --release -- demo --help
-!!!
+```
 
 Useful flags:
 - Environment:
@@ -174,11 +174,11 @@ Useful flags:
 ## Development
 
 Run formatting + lint + tests:
-!!!bash
+```bash
 cargo fmt
 cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo test --workspace --all-targets --all-features
-!!!
+```
 
 CI runs the same checks on every push/PR.
 
@@ -186,7 +186,7 @@ CI runs the same checks on every push/PR.
 
 ## Repository layout
 
-!!!text
+```text
 Cargo.toml
 src/
 main.rs     # CLI entry (train/demo)
@@ -199,10 +199,10 @@ assets/       # committed demo gifs for README
 runs/         # local outputs (gitignored)
 .github/
 workflows/ci.yml
-!!!
+```
 
 ---
 
 ## License
 
-MIT — see `LICENSE`.
+MIT - see `LICENSE`.
