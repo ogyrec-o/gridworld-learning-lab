@@ -88,7 +88,7 @@ Outputs in `runs/latest/`:
 - `qtable.bin` - learned Q-table (bincode)
 - `config.json` - full run configuration for reproducibility
 
-### 2) Generate “before” GIF (random policy)
+### 2) Generate "before" GIF (random policy)
 
 ```bash
 mkdir -p assets
@@ -99,7 +99,7 @@ cargo run --release -- demo \
 --gif assets/demo_before.gif
 ```
 
-### 3) Generate “after” GIF (learned policy)
+### 3) Generate "after" GIF (learned policy)
 
 ```bash
 cargo run --release -- demo \
@@ -189,16 +189,16 @@ CI runs the same checks on every push/PR.
 ```text
 Cargo.toml
 src/
-main.rs     # CLI entry (train/demo)
-env.rs      # gridworld dynamics + optional obstacles
-qlearn.rs   # Q-table + trainer
-render.rs   # deterministic GIF rendering
-metrics.rs  # CSV writer
-types.rs    # config + enums
+  main.rs     # CLI entry (train/demo)
+  env.rs      # gridworld dynamics + optional obstacles
+  qlearn.rs   # Q-table + trainer
+  render.rs   # deterministic GIF rendering
+  metrics.rs  # CSV writer
+  types.rs    # config + enums
 assets/       # committed demo gifs for README
 runs/         # local outputs (gitignored)
 .github/
-workflows/ci.yml
+  workflows/ci.yml
 ```
 
 ---
