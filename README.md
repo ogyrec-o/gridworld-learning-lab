@@ -10,6 +10,11 @@ Minimal **CLI-only** Rust project: a 2D Gridworld + **tabular Q-learning** train
 
 > Research prototype focused on evaluation and reproducibility.
 
+### Evaluation mindset
+- I measure success rate and steps-to-goal.
+- I can modify reward shaping and verify impact on learning curves.
+- I provide reproducible runs via fixed seeds and saved configs.
+
 ---
 
 ## Demo (before / after)
