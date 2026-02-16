@@ -1,0 +1,21 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Outputs
+/runs/
+
+# Keep assets committed for README demo, but ignore other generated files
+/assets/*
+!/assets/.gitkeep
+!/assets/demo_before.gif
+!/assets/demo_after.gif
+
+# Optional local files
+.env
+.env.*
